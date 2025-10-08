@@ -10,7 +10,7 @@ const products = [
     price: 120,
     unit: "kg",
     category: "Rice & Grains",
-    image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=500&h=500&fit=crop",
+    image: "/images/products/product-1.jpg",
     featured: true,
     tags: ["basmati", "premium", "aromatic", "long-grain"],
     rating: 4.5,
@@ -22,7 +22,7 @@ const products = [
     price: 140,
     unit: "kg",
     category: "Rice & Grains",
-    image: "https://images.unsplash.com/photo-1516684732162-798a0062be99?w=500&h=500&fit=crop",
+    image: "/images/products/product-2.jpg",
     featured: true,
     tags: ["brown", "whole-grain", "healthy", "fiber"],
     rating: 4.2,
@@ -34,7 +34,7 @@ const products = [
     price: 80,
     unit: "kg",
     category: "Rice & Grains",
-    image: "https://images.unsplash.com/photo-1516684669134-de6f7c473a2a?w=500&h=500&fit=crop",
+    image: "/images/products/product-3.jpg",
     tags: ["white", "classic", "daily", "affordable"],
     rating: 4.0,
     reviewCount: 89
@@ -45,7 +45,7 @@ const products = [
     price: 450,
     unit: "kg",
     category: "Rice & Grains",
-    image: "https://images.unsplash.com/photo-1573225342350-16731dd9bf3d?w=500&h=500&fit=crop",
+    image: "/images/products/product-4.jpg",
     tags: ["quinoa", "superfood", "protein", "healthy"],
     rating: 4.7,
     reviewCount: 78
@@ -58,7 +58,7 @@ const products = [
     price: 150,
     unit: "kg",
     category: "Pulses & Lentils",
-    image: "https://images.unsplash.com/photo-1599305445240-53ad89e269d8?w=500&h=500&fit=crop",
+    image: "/images/products/sample-product.jpg", // Using sample as fallback
     featured: true,
     tags: ["toor", "organic", "protein", "dal"],
     rating: 4.4,
@@ -70,7 +70,7 @@ const products = [
     price: 130,
     unit: "kg",
     category: "Pulses & Lentils",
-    image: "https://images.unsplash.com/photo-1584542862473-6db94fe65604?w=500&h=500&fit=crop",
+    image: "/images/products/sample-product.jpg", // Using sample as fallback
     featured: true,
     tags: ["masoor", "red-lentils", "quick-cook", "nutritious"],
     rating: 4.3,
@@ -82,7 +82,7 @@ const products = [
     price: 160,
     unit: "kg",
     category: "Pulses & Lentils",
-    image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500&h=500&fit=crop",
+    image: "/images/products/product-7.jpg",
     tags: ["moong", "green-gram", "digestible", "light"],
     rating: 4.2,
     reviewCount: 98
@@ -93,7 +93,7 @@ const products = [
     price: 140,
     unit: "kg",
     category: "Pulses & Lentils",
-    image: "https://images.unsplash.com/photo-1583221052175-e5c0e9b8e7b7?w=500&h=500&fit=crop",
+    image: "/images/products/sample-product.jpg", // Using sample as fallback
     tags: ["chana", "chickpeas", "protein", "fiber"],
     rating: 4.1,
     reviewCount: 76
@@ -106,7 +106,7 @@ const products = [
     price: 110,
     unit: "L",
     category: "Oils & Fats",
-    image: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=500&h=500&fit=crop",
+    image: "/images/products/product-9.jpg",
     featured: true,
     tags: ["sunflower", "refined", "healthy", "cooking"],
     rating: 4.3,
@@ -118,7 +118,7 @@ const products = [
     price: 180,
     unit: "L",
     category: "Oils & Fats",
-    image: "https://images.unsplash.com/photo-1524492412173-bb6e8aa4d588?w=500&h=500&fit=crop",
+    image: "/images/products/sample-product.jpg", // Using sample as fallback
     featured: true,
     tags: ["mustard", "traditional", "authentic", "strong-flavor"],
     rating: 4.5,
@@ -130,7 +130,7 @@ const products = [
     price: 220,
     unit: "L",
     category: "Oils & Fats",
-    image: "https://images.unsplash.com/photo-1602923002932-4ddb8a4e82be?w=500&h=500&fit=crop",
+    image: "/images/products/sample-product.jpg", // Using sample as fallback
     tags: ["coconut", "pure", "health", "natural"],
     rating: 4.6,
     reviewCount: 112
@@ -143,7 +143,7 @@ const products = [
     price: 45,
     unit: "kg",
     category: "Sugar & Sweeteners",
-    image: "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=500&h=500&fit=crop",
+    image: "/images/products/product-12.jpg",
     featured: true,
     tags: ["sugar", "granulated", "white", "fine"],
     rating: 4.0,
@@ -155,7 +155,7 @@ const products = [
     price: 60,
     unit: "kg",
     category: "Sugar & Sweeteners",
-    image: "https://images.unsplash.com/photo-1582735689369-4fe89db7114c?w=500&h=500&fit=crop",
+    image: "/images/products/product-13.jpg",
     featured: true,
     tags: ["jaggery", "natural", "unrefined", "minerals"],
     rating: 4.4,
@@ -167,7 +167,7 @@ const products = [
     price: 85,
     unit: "kg",
     category: "Sugar & Sweeteners",
-    image: "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=500&h=500&fit=crop",
+    image: "/images/products/product-12.jpg",
     tags: ["rock-sugar", "crystals", "tea", "desserts"],
     rating: 4.2,
     reviewCount: 67
@@ -180,7 +180,7 @@ const products = [
     price: 120,
     unit: "pack",
     category: "Spices & Seasonings",
-    image: "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=500&h=500&fit=crop",
+    image: "/images/products/product-14.jpg",
     tags: ["turmeric", "powder", "anti-inflammatory", "pure"],
     rating: 4.5,
     reviewCount: 234
@@ -191,7 +191,7 @@ const products = [
     price: 100,
     unit: "pack",
     category: "Spices & Seasonings",
-    image: "https://images.unsplash.com/photo-1599305445240-53ad89e269d8?w=500&h=500&fit=crop",
+    image: "/images/products/sample-product.jpg", // Using sample as fallback
     tags: ["chili", "powder", "spicy", "indian"],
     rating: 4.3,
     reviewCount: 178
@@ -202,7 +202,7 @@ const products = [
     price: 150,
     unit: "pack",
     category: "Spices & Seasonings",
-    image: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=500&h=500&fit=crop",
+    image: "/images/products/product-15.jpg",
     tags: ["garam-masala", "aromatic", "blend", "traditional"],
     rating: 4.6,
     reviewCount: 156
@@ -215,7 +215,7 @@ const products = [
     price: 30,
     unit: "kg",
     category: "Vegetables",
-    image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=500&h=500&fit=crop",
+    image: "/images/products/product-16.jpg",
     tags: ["onions", "fresh", "red", "essential"],
     rating: 4.0,
     reviewCount: 134
@@ -226,7 +226,7 @@ const products = [
     price: 25,
     unit: "kg",
     category: "Vegetables",
-    image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=500&h=500&fit=crop",
+    image: "/images/products/product-16.jpg",
     tags: ["potatoes", "fresh", "versatile", "quality"],
     rating: 4.1,
     reviewCount: 98
@@ -239,7 +239,7 @@ const products = [
     price: 50,
     unit: "dozen",
     category: "Fruits",
-    image: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=500&h=500&fit=crop",
+    image: "/images/products/product-17.jpg",
     tags: ["bananas", "fresh", "sweet", "potassium"],
     rating: 4.2,
     reviewCount: 156
@@ -250,7 +250,7 @@ const products = [
     price: 120,
     unit: "kg",
     category: "Fruits",
-    image: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=500&h=500&fit=crop",
+    image: "/images/products/product-18.jpg",
     tags: ["apples", "fresh", "crisp", "juicy"],
     rating: 4.4,
     reviewCount: 189
@@ -262,7 +262,7 @@ const products = [
     price: 40,
     unit: "kg",
     category: "Rice & Grains",
-    image: "https://images.unsplash.com/photo-1568213816046-1bb3ad68ece1?w=500&h=500&fit=crop",
+    image: "/images/products/sample-product.jpg", // Using sample as fallback
     tags: ["flour", "whole-wheat", "stone-ground", "healthy"],
     rating: 4.3,
     reviewCount: 112
@@ -273,7 +273,7 @@ const products = [
     price: 90,
     unit: "pack",
     category: "Spices & Seasonings",
-    image: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=500&h=500&fit=crop",
+    image: "/images/products/sample-product.jpg", // Using sample as fallback
     tags: ["mustard", "seeds", "organic", "spices"],
     rating: 4.5,
     reviewCount: 87,
@@ -285,7 +285,7 @@ const products = [
     price: 320,
     unit: "L",
     category: "Oils & Fats",
-    image: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=500&h=500&fit=crop",
+    image: "/images/products/product-9.jpg",
     tags: ["olive", "oil", "extra-virgin", "cold-pressed"],
     rating: 4.7,
     reviewCount: 165
@@ -296,7 +296,7 @@ const products = [
     price: 420,
     unit: "kg",
     category: "Rice & Grains",
-    image: "https://images.unsplash.com/photo-1597403482080-99c4db91003f?w=500&h=500&fit=crop",
+    image: "/images/products/sample-product.jpg", // Using sample as fallback
     tags: ["cashew", "nuts", "roasted", "premium"],
     rating: 4.8,
     reviewCount: 198,
@@ -308,7 +308,7 @@ const products = [
     price: 70,
     unit: "pack",
     category: "Spices & Seasonings",
-    image: "https://images.unsplash.com/photo-1599305445240-53ad89e269d8?w=500&h=500&fit=crop",
+    image: "/images/products/sample-product.jpg", // Using sample as fallback
     tags: ["coriander", "powder", "ground", "authentic"],
     rating: 4.4,
     reviewCount: 134
@@ -319,7 +319,7 @@ const products = [
     price: 60,
     unit: "L",
     category: "Vegetables",
-    image: "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=500&h=500&fit=crop",
+    image: "/images/products/product-21.jpg",
     tags: ["milk", "fresh", "pasteurized", "dairy"],
     rating: 4.2,
     reviewCount: 210,

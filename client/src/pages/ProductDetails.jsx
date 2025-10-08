@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useLocation } from 'react-router-dom';
 import { useCart } from '../contexts/CartContext';
 import { useToast } from '../contexts/ToastContext';
-import { Star, Truck, ShieldCheck, Package, Share2, Heart } from 'lucide-react';
+import { Star, Truck, ShieldCheck, Package, Share2, Heart, ShoppingCart, Sparkles } from 'lucide-react';
 import { productsAPI } from '../services/api';
 
 const ProductDetails = () => {
   const { id } = useParams();
+  const location = useLocation();
   const { addToCart } = useCart();
   const { showSuccess, showError } = useToast();
   const [product, setProduct] = useState(null);
@@ -15,8 +16,13 @@ const ProductDetails = () => {
   const [quantity, setQuantity] = useState(1);
   const [selectedImage, setSelectedImage] = useState(0);
   const [isAddingToCart, setIsAddingToCart] = useState(false);
+  const [relatedProducts, setRelatedProducts] = useState([]);
+  const [comboOffers, setComboOffers] = useState([]);
 
   useEffect(() => {
+    // Scroll to top when product changes
+    window.scrollTo(0, 0);
+    
     const fetchProduct = async () => {
       try {
         const data = await productsAPI.getProduct(id);
@@ -50,7 +56,50 @@ const ProductDetails = () => {
       }
     };
 
+    const fetchRelatedProducts = async () => {
+      try {
+        // Fetch related products (in a real app, this would be based on category or tags)
+        const data = await productsAPI.getProducts({ limit: 4 });
+        setRelatedProducts(data.products || data);
+      } catch (err) {
+        console.error('Error fetching related products:', err);
+        setRelatedProducts([]);
+      }
+    };
+
+    const fetchComboOffers = async () => {
+      try {
+        // Fetch combo offers (in a real app, this would come from an API)
+        const offers = [
+          {
+            id: 1001,
+            name: 'Staples Combo Pack',
+            description: 'Rice (5kg) + Toor Dal (2kg)',
+            price: 850,
+            originalPrice: 900,
+            image1: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCdD65LJzchr_W-A0RNJ_SccB1x3gBJLHhzQeeYD3orCfZjAwVZcEN_hoeTegJu0zunqNiDe4LgUOKChUYXrSb4nbBejk5f-X1ghKS59iK0qb32zdOsZ5PWr0ASFZbPSOBxCco3SOxfB8UyX3361qklU0aJNvDYRHkEQZD-9ByspunjDxAnn3O8y2L0ANso1U9ub3wI91tanQP4AXFrEEj4pU4zbstmWXvmLEbXJ3t5gstFnOUIHKMnJWu0IP0mT24VjyhvzVDbQlQ',
+            image2: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCzPHDsks9fGCJjgF24st9iU7tLioX462pW6aV8ESx0J9_5HJL5sgoBjl-Zvv5itHNlU9NAh4rJV6_uVX2qR7gMCm_Gk4f_BRghaJt7ra63X1KDlZ9t6P_NB_EqMI6M2bxB38ZBTIOPerMw-HlL2uglvYJTDiH3RNabUjsOeG_vViA9Ljsf1egQn_XxtOeE_yjnDLYaXhglG1k3DdoW24FuOAE9gig7TMrx2bHojHzWN13js-xNrnENySEb4LO8Opq5vjT1ogLASyc'
+          },
+          {
+            id: 1002,
+            name: 'Cooking Essentials Kit',
+            description: 'Sunflower Oil (5L) + Sugar (5kg)',
+            price: 750,
+            originalPrice: 775,
+            image1: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB74ZTUs4xZinGk9WqBuBGo7Av3pKg0TGKmcGaG_ec5y-jodALTU_LwHT1d2qoAFV2ISFK0Jrw3cT1avSqNe4O2Bii70jIaN9Rt1vvPNqkAXicsR-yaITytUlLAUymH9c--IO4g3KQOwjIOrbokMaVVl_seOzLqq2ZPiZCKE-0chAQTu0Ww11gChYEWpMpBX5Aik4LFPh-eVhVIEVi7rQGs3szzynErZNsvie23hANQ6dBnTZcGtcU7Xd5UAJuWBEf3h8zCWX3Lbfo',
+            image2: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAe1s9SkGNGfSUIuZHmQzPygh0vnel8XNmTPvUoP7PRlJkon6RlCo0myGWJHaGjKGzZNs71UJeSOg2vpCWSoa84kmx_lsJw5J4mDqrZSnuhrRU7x7WvsGt5vUfJ_waXaPw4IKlTU42x99t7q97AUXJXaoTKIXdTrOrJQz7Rgu03tiVCWNLs1lSj7Gi5rbJtI7kkl41_mPMshLXuGlFaMs-RGDbKwLkBJdIzKjIZUtoqTitoBoxGZr1oHSFwwnmatc07jjf-wBrA1Uw'
+          }
+        ];
+        setComboOffers(offers);
+      } catch (err) {
+        console.error('Error fetching combo offers:', err);
+        setComboOffers([]);
+      }
+    };
+
     fetchProduct();
+    fetchRelatedProducts();
+    fetchComboOffers();
   }, [id]);
 
   const handleQuantityChange = (e) => {
@@ -128,6 +177,66 @@ const ProductDetails = () => {
       </div>
     );
   }
+
+  // Related Product Card Component
+  const RelatedProductCard = ({ product }) => (
+    <div className="group relative">
+      <Link to={`/product/${product.id}`}>
+        <div className="aspect-square w-full overflow-hidden rounded-lg bg-gray-200 dark:bg-gray-800">
+          <img
+            src={product.image_url || product.image}
+            alt={product.name}
+            className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+          />
+        </div>
+      </Link>
+      <div className="mt-4">
+        <h3 className="text-base font-medium text-gray-800 dark:text-gray-100">
+          <Link to={`/product/${product.id}`} className="hover:text-primary transition-colors">
+            <span aria-hidden="true" className="absolute inset-0"></span>
+            {product.name}
+          </Link>
+        </h3>
+        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">{product.category}</p>
+        <p className="mt-2 font-bold text-gray-900 dark:text-white">₹{product.price}</p>
+      </div>
+    </div>
+  );
+
+  // Combo Offer Card Component
+  const ComboOfferCard = ({ offer }) => (
+    <div className="group rounded-xl border border-gray-200 dark:border-gray-700 p-4 transition-all duration-300 hover:shadow-lg hover:border-primary dark:hover:border-primary">
+      <div className="flex items-start gap-4">
+        <div className="flex-shrink-0">
+          <div className="h-20 w-20 overflow-hidden rounded-md bg-gray-200 dark:bg-gray-800">
+            <div className="flex h-full w-full">
+              <img 
+                src={offer.image1} 
+                alt="" 
+                className="h-full w-1/2 object-cover"
+              />
+              <img 
+                src={offer.image2} 
+                alt="" 
+                className="h-full w-1/2 object-cover"
+              />
+            </div>
+          </div>
+        </div>
+        <div className="flex-1">
+          <h4 className="text-base font-bold text-gray-800 dark:text-gray-100">{offer.name}</h4>
+          <p className="mt-1 text-sm text-gray-600 dark:text-gray-300">{offer.description}</p>
+          <p className="mt-2 text-lg font-bold text-green-600">
+            ₹{offer.price} 
+            <span className="text-sm font-normal text-gray-500 line-through ml-2">₹{offer.originalPrice}</span>
+          </p>
+        </div>
+      </div>
+      <button className="mt-4 w-full rounded-md bg-primary/10 py-2.5 px-4 text-sm font-bold text-primary transition-colors hover:bg-primary/20">
+        Add Combo to Cart
+      </button>
+    </div>
+  );
 
   return (
     <div className="min-h-screen bg-background-light dark:bg-background-dark p-6">
@@ -286,6 +395,36 @@ const ProductDetails = () => {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* AI-Powered Suggestions */}
+        <div className="mt-20">
+          <div className="flex items-center justify-between">
+            <h2 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-white font-display">AI-Powered Suggestions</h2>
+            <span className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2 text-sm font-medium text-primary">
+              <Sparkles className="h-4 w-4" />
+              Powered by AI
+            </span>
+          </div>
+          <div className="mt-8 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-background-dark p-6">
+            <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100 font-display">Combo Offers</h3>
+            <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">Save more with these curated bundles based on your purchase history.</p>
+            <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+              {comboOffers.map((offer) => (
+                <ComboOfferCard key={offer.id} offer={offer} />
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Related Products */}
+        <div className="mt-20">
+          <h2 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-white font-display">Related Products</h2>
+          <div className="mt-8 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
+            {relatedProducts.map((relatedProduct) => (
+              <RelatedProductCard key={relatedProduct.id} product={relatedProduct} />
+            ))}
           </div>
         </div>
       </div>

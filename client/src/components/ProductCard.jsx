@@ -20,16 +20,14 @@ const ProductCard = ({ product, onProductClick }) => {
 
   return (
     <div className="group relative bg-white dark:bg-zinc-900 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
-      <div 
-        onClick={() => onProductClick(product)} 
-        className="cursor-pointer"
-      >
-        <div className="aspect-square w-full bg-center bg-no-repeat bg-cover" 
-             style={{ backgroundImage: `url(${product.image_url})` }}>
+      <Link to={`/product/${product.id}`}>
+        <div 
+          className="cursor-pointer aspect-square w-full bg-center bg-no-repeat bg-cover" 
+          style={{ backgroundImage: `url(${product.image_url})` }}>
           {/* Hover overlay */}
           <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-all duration-300"></div>
         </div>
-      </div>
+      </Link>
       
       {product.badge && (
         <div className="absolute top-2 left-2 bg-primary text-white text-xs font-bold px-2 py-1 rounded-full">

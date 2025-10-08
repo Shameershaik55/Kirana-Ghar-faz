@@ -228,7 +228,7 @@ const Home = () => {
   }, [displayProducts.length, totalSlides, currentSlide])
 
   const NewProductCard = ({ product }) => (
-    <div className="group relative flex flex-col bg-white dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden hover:shadow-2xl hover:shadow-orange-500/10 transition-all duration-500 hover:-translate-y-2 backdrop-blur-sm">
+    <Link to={`/product/${product.id}`} className="group relative flex flex-col bg-white dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden hover:shadow-2xl hover:shadow-orange-500/10 transition-all duration-500 hover:-translate-y-2 backdrop-blur-sm">
       <div className="relative h-48 bg-gradient-to-br from-zinc-50 to-zinc-100 dark:from-zinc-800 dark:to-zinc-700 overflow-hidden">
         <img 
           alt={product.name} 
@@ -268,7 +268,7 @@ const Home = () => {
         </div>
       </div>
       <div className="absolute inset-0 rounded-xl ring-2 ring-transparent group-hover:ring-orange-200 dark:group-hover:ring-orange-800 transition-all duration-300"></div>
-    </div>
+    </Link>
   )
 
   return (
@@ -363,7 +363,7 @@ const Home = () => {
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 px-2 md:px-0">
             {displayProducts.slice(0, 4).map((product, index) => (
-              <div key={product.id} className="bg-white dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300">
+              <Link key={product.id} to={`/product/${product.id}`} className="bg-white dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300">
                 <div className="h-32 sm:h-40 w-full bg-center bg-no-repeat bg-cover" style={{ backgroundImage: `url('${product.image_url || product.image}')` }}>
                   {product.badge && (
                     <span className={`absolute top-2 right-2 px-2 py-1 rounded text-xs font-bold ${product.badge === 'New' ? 'bg-orange-500 text-white' : product.badge === 'Best Seller' ? 'bg-emerald-500 text-white' : 'bg-yellow-500 text-white'}`}>{product.badge}</span>
@@ -374,7 +374,7 @@ const Home = () => {
                   <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">{product.description}</p>
                   <span className="font-bold text-lg text-orange-500">₹{product.price}</span>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         )}

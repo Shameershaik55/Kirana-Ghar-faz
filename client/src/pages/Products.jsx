@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import { useProducts } from '../hooks/useProducts'
 import { useCart } from '../contexts/CartContext'
 import { useToast } from '../contexts/ToastContext'
 import ProductModal from '../components/ProductModal'
+import sampleProduct from '../assets/images/products/sample-product.jpg'
 
 const Products = () => {
   const { addToCart } = useCart()
@@ -26,7 +28,7 @@ const Products = () => {
       description: 'Premium Basmati Rice 5kg',
       price: 850,
       unit: '5kg',
-      image: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=500&h=500&fit=crop'
+      image: sampleProduct
     },
     {
       id: 102,
@@ -34,7 +36,7 @@ const Products = () => {
       description: 'High quality Toor Dal 2kg',
       price: 320,
       unit: '2kg',
-      image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&h=500&fit=crop'
+      image: sampleProduct
     },
     {
       id: 103,
@@ -42,7 +44,7 @@ const Products = () => {
       description: 'Refined Sunflower Oil 5L',
       price: 750,
       unit: '5L',
-      image: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=500&h=500&fit=crop'
+      image: sampleProduct
     },
     {
       id: 104,
@@ -50,7 +52,7 @@ const Products = () => {
       description: 'Pure Sugar 5kg',
       price: 250,
       unit: '5kg',
-      image: 'https://images.unsplash.com/photo-1519864600265-abb23847ef2c?w=500&h=500&fit=crop'
+      image: sampleProduct
     },
     {
       id: 105,
@@ -58,7 +60,7 @@ const Products = () => {
       description: 'Iodized Salt 1kg',
       price: 30,
       unit: '1kg',
-      image: 'https://images.unsplash.com/photo-1502741338009-cac2772e18bc?w=500&h=500&fit=crop'
+      image: sampleProduct
     },
     {
       id: 106,
@@ -66,7 +68,7 @@ const Products = () => {
       description: 'Whole Wheat Atta 10kg',
       price: 420,
       unit: '10kg',
-      image: 'https://images.unsplash.com/photo-1464983953574-0892a716854b?w=500&h=500&fit=crop'
+      image: sampleProduct
     },
     {
       id: 107,
@@ -74,7 +76,7 @@ const Products = () => {
       description: 'Fresh Milk 1L',
       price: 65,
       unit: '1L',
-      image: 'https://images.unsplash.com/photo-1519864600265-abb23847ef2c?w=500&h=500&fit=crop'
+      image: sampleProduct
     },
     {
       id: 108,
@@ -82,7 +84,7 @@ const Products = () => {
       description: 'Farm Fresh Eggs (12 pcs)',
       price: 90,
       unit: '12 pcs',
-      image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&h=500&fit=crop'
+      image: sampleProduct
     }
   ];
 
@@ -98,7 +100,7 @@ const Products = () => {
     try {
       const result = await addToCart(productId, quantity)
       if (result.success) {
-        showSuccess(`Product added to cart successfully! \ud83d\udecd\ufe0f`)
+        showSuccess(`Product added to cart successfully! 🛍️`)
       } else {
         showError(`Failed to add product to cart: ${result.message}`)
       }
@@ -129,18 +131,21 @@ const Products = () => {
 
   // Product Card Component
   const ProductCard = ({ product }) => (
-    <div className="group relative bg-white dark:bg-background-dark/50 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+    <Link to={`/product/${product.id}`} className="group relative bg-white dark:bg-background-dark/50 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
       <div 
-        className="aspect-square w-full bg-center bg-no-repeat bg-cover" 
-        style={{ backgroundImage: `url('${product.image}')` }}
+        className="aspect-square w-full bg-center bg-no-repeat bg-cover cursor-pointer" 
+        style={{ backgroundImage: `url('${product.image || sampleProduct}')` }}
       />
       <div className="p-4">
-        <h3 className="font-bold text-base text-gray-800 dark:text-white">{product.name}</h3>
+        <h3 className="font-bold text-base text-gray-800 dark:text-white hover:text-primary transition-colors">{product.name}</h3>
         <p className="text-sm text-gray-500 dark:text-gray-400 mb-3">{product.description}</p>
         <div className="flex items-center justify-between">
           <span className="font-bold text-lg text-primary">₹{product.price}/{product.unit}</span>
           <button 
-            onClick={() => handleAddToCart(product.id)}
+            onClick={(e) => {
+              e.preventDefault();
+              handleAddToCart(product.id);
+            }}
             disabled={addingToCart === product.id}
             className="bg-primary/10 dark:bg-primary/20 text-primary rounded-full p-2 hover:bg-primary hover:text-white transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
           >
@@ -152,7 +157,7 @@ const Products = () => {
           </button>
         </div>
       </div>
-    </div>
+    </Link>
   )
 
   const handleProductClick = (product) => {
@@ -284,12 +289,12 @@ const Products = () => {
               <div className="flex -space-x-4 justify-center mb-4">
                 <img 
                   className="h-20 w-20 rounded-full object-cover border-4 border-white dark:border-background-dark/50" 
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdD65LJzchr_W-A0RNJ_SccB1x3gBJLHhzQeeYD3orCfZjAwVZcEN_hoeTegJu0zunqNiDe4LgUOKChUYXrSb4nbBejk5f-X1ghKS59iK0qb32zdOsZ5PWr0ASFZbPSOBxCco3SOxfB8UyX3361qklU0aJNvDYRHkEQZD-9ByspunjDxAnn3O8y2L0ANso1U9ub3wI91tanQP4AXFrEEj4pU4zbstmWXvmLEbXJ3t5gstFnOUIHKMnJWu0IP0mT24VjyhvzVDbQlQ"
+                  src={sampleProduct}
                   alt="Rice"
                 />
                 <img 
                   className="h-20 w-20 rounded-full object-cover border-4 border-white dark:border-background-dark/50" 
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzPHDsks9fGCJjgF24st9iU7tLioX462pW6aV8ESx0J9_5HJL5sgoBjl-Zvv5itHNlU9NAh4rJV6_uVX2qR7gMCm_Gk4f_BRghaJt7ra63X1KDlZ9t6P_NB_EqMI6M2bxB38ZBTIOPerMw-HlL2uglvYJTDiH3RNabUjsOeG_vViA9Ljsf1egQn_XxtOeE_yjnDLYaXhglG1k3DdoW24FuOAE9gig7TMrx2bHojHzWN13js-xNrnENySEb4LO8Opq5vjT1ogLASyc"
+                  src={sampleProduct}
                   alt="Dal"
                 />
               </div>
@@ -319,12 +324,12 @@ const Products = () => {
               <div className="flex -space-x-4 justify-center mb-4">
                 <img 
                   className="h-20 w-20 rounded-full object-cover border-4 border-white dark:border-background-dark/50" 
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuB74ZTUs4xZinGk9WqBuBGo7Av3pKg0TGKmcGaG_ec5y-jodALTU_LwHT1d2qoAFV2ISFK0Jrw3cT1avSqNe4O2Bii70jIaN9Rt1vvPNqkAXicsR-yaITytUlLAUymH9c--IO4g3KQOwjIOrbokMaVVl_seOzLqq2ZPiZCKE-0chAQTu0Ww11gChYEWpMpBX5Aik4LFPh-eVhVIEVi7rQGs3szzynErZNsvie23hANQ6dBnTZcGtcU7Xd5UAJuWBEf3h8zCWX3Lbfo"
+                  src={sampleProduct}
                   alt="Sunflower Oil"
                 />
                 <img 
                   className="h-20 w-20 rounded-full object-cover border-4 border-white dark:border-background-dark/50" 
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuAe1s9SkGNGfSUIuZHmQzPygh0vnel8XNmTPvUoP7PRlJkon6RlCo0myGWJHaGjKGzZNs71UJeSOg2vpCWSoa84kmx_lsJw5J4mDqrZSnuhrRU7x7WvsGt5vUfJ_waXaPw4IKlTU42x99t7q97AUXJXaoTKIXdTrOrJQz7Rgu03tiVCWNLs1lSj7Gi5rbJtI7kkl41_mPMshLXuGlFaMs-RGDbKwLkBJdIzKjIZUtoqTitoBoxGZr1oHSFwwnmatc07jjf-wBrA1Uw"
+                  src={sampleProduct}
                   alt="Sugar"
                 />
               </div>

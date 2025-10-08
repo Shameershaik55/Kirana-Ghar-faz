@@ -1,6 +1,7 @@
 import React from 'react'
 import { ShoppingCart } from 'lucide-react'
 import { useCart } from '../contexts/CartContext'
+import { Link } from 'react-router-dom'
 
 const TopPicks = () => {
   const { addToCart } = useCart()
@@ -106,7 +107,7 @@ const TopPicks = () => {
   }
 
   const ProductCard = ({ product }) => (
-    <div className="group relative flex flex-col rounded-lg overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 bg-white dark:bg-zinc-900">
+    <Link to={`/product/${product.id}`} className="group relative flex flex-col rounded-lg overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 bg-white dark:bg-zinc-900">
       <div className="aspect-w-1 aspect-h-1 w-full overflow-hidden h-48">
         <img 
           alt={product.name} 
@@ -120,14 +121,17 @@ const TopPicks = () => {
         <div className="mt-4 flex justify-between items-center">
           <p className="text-lg font-bold text-zinc-900 dark:text-white">₹{product.price}</p>
           <button 
-            onClick={() => handleAddToCart(product)}
+            onClick={(e) => {
+              e.preventDefault();
+              handleAddToCart(product);
+            }}
             className="bg-orange-500/20 dark:bg-orange-500/30 text-orange-600 dark:text-orange-400 p-2 rounded-lg hover:bg-orange-500/30 dark:hover:bg-orange-500/40 transition-colors"
           >
             <ShoppingCart className="h-5 w-5" />
           </button>
         </div>
       </div>
-    </div>
+    </Link>
   )
 
   return (

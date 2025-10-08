@@ -1,6 +1,7 @@
 import React from 'react'
 import { useCart } from '../contexts/CartContext'
 import { ShoppingCart } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
 const Trending = () => {
   const { addToCart } = useCart()
@@ -69,8 +70,9 @@ const Trending = () => {
         {/* Products Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
           {trendingProducts.map((product) => (
-            <div 
+            <Link 
               key={product.id}
+              to={`/product/${product.id}`}
               className="group relative flex flex-col overflow-hidden rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:shadow-lg transition-all duration-300"
             >
               {/* Product Image */}
@@ -90,14 +92,17 @@ const Trending = () => {
                   ₹{product.price} / {product.unit}
                 </p>
                 <button 
-                  onClick={() => handleAddToCart(product)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleAddToCart(product);
+                  }}
                   className="mt-4 w-full rounded-lg bg-orange-500 text-white h-10 text-sm font-bold flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-orange-600"
                 >
                   <ShoppingCart className="h-4 w-4" />
                   Add to Cart
                 </button>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
 
