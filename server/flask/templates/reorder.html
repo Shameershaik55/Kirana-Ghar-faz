@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}Reorder Products - Kirana Ghar{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Reorder Products</h1>
+        <p class="mt-2 text-lg text-gray-600 dark:text-gray-400">Quickly reorder products that are running low in stock.</p>
+    </div>
+    
+    <div class="bg-white dark:bg-zinc-800 rounded-xl shadow-sm p-6 mb-8">
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="text-xl font-bold text-gray-900 dark:text-white">Low Stock Items</h2>
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary">filter_list</span>
+                <select class="bg-zinc-100 dark:bg-zinc-700 text-gray-900 dark:text-white rounded-lg px-3 py-2 text-sm" title="Filter by category">
+                    <option>All Categories</option>
+                    <option>Spices</option>
+                    <option>Grains</option>
+                    <option>Oils</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="space-y-6">
+            <!-- Product 1 -->
+            <div class="flex flex-col md:flex-row items-center gap-6 p-4 border border-zinc-200 dark:border-zinc-700 rounded-lg hover:bg-zinc-50 dark:hover:bg-zinc-700/50 transition-colors">
+                <img alt="Organic Turmeric Powder" class="w-24 h-24 object-cover rounded-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCV9F2Qnhu8Y1wYKmXT9ncslNMtWonDsWl7jYkHegqS9b8IcBEF94xTt36O2IxAd4Wlitj6s-JHoMGoC9gbAaUSUbItDOfu9iX13gILNhaiIEzcEjp9HqbgGF4zxrbYRrHYss5XOSEMOOF9QW_hYPbyQNnD5K7QUaSWo-tdjpTYRjBv2q5nv-gGoPNj3o2sE5hKgKRkD8hKowZ9C6-PKhGOs41luANSkRZxdBFGo4_DFjNpcZrdEK-Pl51VcQmb8mPNYncVushvF0U"/>
+                <div class="flex-1 text-center md:text-left">
+                    <h3 class="text-lg font-bold text-gray-900 dark:text-white">Organic Turmeric Powder</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">SKU: SP-TRMC-500G</p>
+                    <div class="mt-2 flex items-center justify-center md:justify-start gap-2">
+                        <p class="text-lg font-bold text-gray-800 dark:text-gray-200">₹250.00</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">per unit</p>
+                    </div>
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Current Stock</p>
+                    <div class="flex items-center gap-2">
+                        <button class="w-8 h-8 rounded-full bg-zinc-200 dark:bg-zinc-700 flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-zinc-300 dark:hover:bg-zinc-600">-</button>
+                        <span class="w-12 text-center font-medium">25</span>
+                        <button class="w-8 h-8 rounded-full bg-zinc-200 dark:bg-zinc-700 flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-zinc-300 dark:hover:bg-zinc-600">+</button>
+                    </div>
+                </div>
+                <div class="flex flex-col items-center">
+                    <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">Alert Status</p>
+                    <div class="px-3 py-1 rounded-full bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300 text-sm font-medium">
+                        Critical
+                    </div>
+                </div>
+                <button class="bg-primary text-white font-medium py-2 px-4 rounded-lg hover:bg-primary/90 transition-colors whitespace-nowrap">
+                    Add to Order
+                </button>
+            </div>
+            
+            <!-- Product 2 -->
+            <div class="flex flex-col md:flex-row items-center gap-6 p-4 border border-zinc-200 dark:border-zinc-700 rounded-lg hover:bg-zinc-50 dark:hover:bg-zinc-700/50 transition-colors">
+                <img alt="Premium Saffron Threads" class="w-24 h-24 object-cover rounded-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuByVK2O5EVqSp0b0AkVCTPiAMX2Be_jT1SU84ycvk1hmDEBxAVtjisk8JLJOrTcVrM7HZHFXiDDJGhU7zI2ud48zhJPfk216Wzf0Z8T1_rpXcl8YjkeAraCkXfS4b1XCy3Mz_igk6cZwcbdUqxgXwCRclmlb9D_J5JFlchipD82l50XFd49c-iESLTvPSLkfY3FBG_OuW_45r4csMcq-QbSWDwT8yveO1skhbQBo_sK9iei0Ix9fFeSR2c9IY9sC-WeL4wsbA3dbss"/>
+                <div class="flex-1 text-center md:text-left">
+                    <h3 class="text-lg font-bold text-gray-900 dark:text-white">Premium Saffron Threads</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">SKU: SP-SAFF-1G</p>
+                    <div class="mt-2 flex items-center justify-center md:justify-start gap-2">
+                        <p class="text-lg font-bold text-gray-800 dark:text-gray-200">₹950.00</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">per gram</p>
+                    </div>
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Current Stock</p>
+                    <div class="flex items-center gap-2">
+                        <button class="w-8 h-8 rounded-full bg-zinc-200 dark:bg-zinc-700 flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-zinc-300 dark:hover:bg-zinc-600">-</button>
+                        <span class="w-12 text-center font-medium">12</span>
+                        <button class="w-8 h-8 rounded-full bg-zinc-200 dark:bg-zinc-700 flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-zinc-300 dark:hover:bg-zinc-600">+</button>
+                    </div>
+                </div>
+                <div class="flex flex-col items-center">
+                    <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">Alert Status</p>
+                    <div class="px-3 py-1 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 text-sm font-medium">
+                        Warning
+                    </div>
+                </div>
+                <button class="bg-primary text-white font-medium py-2 px-4 rounded-lg hover:bg-primary/90 transition-colors whitespace-nowrap">
+                    Add to Order
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="bg-white dark:bg-zinc-800 rounded-xl shadow-sm p-6">
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-6">Your Reorder List</h2>
+        
+        <div class="space-y-4 mb-6">
+            <!-- Order Item 1 -->
+            <div class="flex items-center justify-between p-4 border border-zinc-200 dark:border-zinc-700 rounded-lg">
+                <div class="flex items-center gap-4">
+                    <img alt="Organic Turmeric Powder" class="w-16 h-16 object-cover rounded-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCV9F2Qnhu8Y1wYKmXT9ncslNMtWonDsWl7jYkHegqS9b8IcBEF94xTt36O2IxAd4Wlitj6s-JHoMGoC9gbAaUSUbItDOfu9iX13gILNhaiIEzcEjp9HqbgGF4zxrbYRrHYss5XOSEMOOF9QW_hYPbyQNnD5K7QUaSWo-tdjpTYRjBv2q5nv-gGoPNj3o2sE5hKgKRkD8hKowZ9C6-PKhGOs41luANSkRZxdBFGo4_DFjNpcZrdEK-Pl51VcQmb8mPNYncVushvF0U"/>
+                    <div>
+                        <h3 class="font-medium text-gray-900 dark:text-white">Organic Turmeric Powder</h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">25 units</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <p class="font-bold text-gray-900 dark:text-white">₹250.00</p>
+                    <button class="text-red-500 hover:text-red-700">
+                        <span class="material-symbols-outlined">delete</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="border-t border-zinc-200 dark:border-zinc-700 pt-6">
+            <div class="flex justify-between items-center mb-4">
+                <p class="text-gray-600 dark:text-gray-400">Subtotal</p>
+                <p class="font-bold text-gray-900 dark:text-white">₹250.00</p>
+            </div>
+            <div class="flex justify-between items-center mb-6">
+                <p class="text-gray-600 dark:text-gray-400">Estimated Tax</p>
+                <p class="font-bold text-gray-900 dark:text-white">₹45.00</p>
+            </div>
+            <div class="flex justify-between items-center text-lg font-bold mb-8">
+                <p class="text-gray-900 dark:text-white">Total</p>
+                <p class="text-primary">₹295.00</p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button class="flex-1 bg-zinc-200 dark:bg-zinc-700 text-gray-800 dark:text-gray-200 font-medium py-3 px-4 rounded-lg hover:bg-zinc-300 dark:hover:bg-zinc-600 transition-colors">
+                    Save for Later
+                </button>
+                <button class="flex-1 bg-primary text-white font-medium py-3 px-4 rounded-lg hover:bg-primary/90 transition-colors">
+                    Place Order
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

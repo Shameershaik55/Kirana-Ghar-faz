@@ -1,0 +1,1 @@
+{"name":"kirana-ghar","private":true,"version":"1.0.0","scripts":{"client:dev":"npm run dev --prefix client","client:build":"npm run build --prefix client","client:preview":"npm run preview --prefix client","server:flask":"python server/flask/app.py","server:express":"npm start --prefix server/express"}}
