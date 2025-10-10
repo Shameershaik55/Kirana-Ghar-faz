@@ -1,13 +1,31 @@
 import React from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { useCart } from '../contexts/CartContext'
+import { useToast } from '../contexts/ToastContext'
 
 const StockAlerts = () => {
   const navigate = useNavigate();
+  const { addToCart } = useCart();
+  const { showSuccess, showError } = useToast();
 
   // Function to handle reorder with product data
   const handleReorder = (product) => {
     // Navigate to reorder page with product data in state
     navigate('/reorder', { state: { product } });
+  };
+
+  // Function to handle add to cart
+  const handleAddToCart = async (product) => {
+    try {
+      const result = await addToCart(product.id, 1);
+      if (result.success) {
+        showSuccess(`${product.name} added to cart successfully!`);
+      } else {
+        showError(result.message || 'Failed to add product to cart');
+      }
+    } catch (error) {
+      showError('An error occurred while adding to cart');
+    }
   };
 
   return (
@@ -55,7 +73,15 @@ const StockAlerts = () => {
                 >
                   <span className="material-symbols-outlined"> shopping_cart </span> Reorder Now
                 </button>
-                <button className="bg-zinc-200 dark:bg-zinc-700 text-gray-800 dark:text-gray-200 font-medium py-2 px-4 rounded-lg hover:bg-zinc-300 dark:hover:bg-zinc-600 transition-colors">
+                <button 
+                  onClick={() => handleAddToCart({
+                    id: 1,
+                    name: "Organic Turmeric Powder",
+                    sku: "SP-TRMC-500G",
+                    price: 250.00
+                  })}
+                  className="bg-zinc-200 dark:bg-zinc-700 text-gray-800 dark:text-gray-200 font-medium py-2 px-4 rounded-lg hover:bg-zinc-300 dark:hover:bg-zinc-600 transition-colors"
+                >
                   Add to Cart
                 </button>
               </div>
@@ -92,7 +118,15 @@ const StockAlerts = () => {
                 >
                   <span className="material-symbols-outlined"> shopping_cart </span> Reorder Now
                 </button>
-                <button className="bg-zinc-200 dark:bg-zinc-700 text-gray-800 dark:text-gray-200 font-medium py-2 px-4 rounded-lg hover:bg-zinc-300 dark:hover:bg-zinc-600 transition-colors">
+                <button 
+                  onClick={() => handleAddToCart({
+                    id: 2,
+                    name: "Premium Saffron Threads",
+                    sku: "SP-SAFF-1G",
+                    price: 950.00
+                  })}
+                  className="bg-zinc-200 dark:bg-zinc-700 text-gray-800 dark:text-gray-200 font-medium py-2 px-4 rounded-lg hover:bg-zinc-300 dark:hover:bg-zinc-600 transition-colors"
+                >
                   Add to Cart
                 </button>
               </div>
@@ -117,9 +151,16 @@ const StockAlerts = () => {
                   <span className="material-symbols-outlined text-sm"> inventory_2 </span>
                   <span>Stock: <span className="font-bold">30 units</span> (Est. 7 days left)</span>
                 </div>
-                <Link to="#" className="mt-4 w-full bg-zinc-200 dark:bg-zinc-700 text-gray-800 dark:text-gray-200 font-medium py-2 px-4 rounded-lg hover:bg-zinc-300 dark:hover:bg-zinc-600 transition-colors text-center">
-                  View Details
-                </Link>
+                <button 
+                  onClick={() => handleAddToCart({
+                    id: 3,
+                    name: "Himalayan Pink Salt",
+                    price: 120.00
+                  })}
+                  className="mt-4 w-full bg-zinc-200 dark:bg-zinc-700 text-gray-800 dark:text-gray-200 font-medium py-2 px-4 rounded-lg hover:bg-zinc-300 dark:hover:bg-zinc-600 transition-colors"
+                >
+                  Add to Cart
+                </button>
               </div>
             </div>
             
@@ -134,9 +175,16 @@ const StockAlerts = () => {
                   <span className="material-symbols-outlined text-sm"> inventory_2 </span>
                   <span>Stock: <span className="font-bold">50 units</span> (Est. 10 days left)</span>
                 </div>
-                <Link to="#" className="mt-4 w-full bg-zinc-200 dark:bg-zinc-700 text-gray-800 dark:text-gray-200 font-medium py-2 px-4 rounded-lg hover:bg-zinc-300 dark:hover:bg-zinc-600 transition-colors text-center">
-                  View Details
-                </Link>
+                <button 
+                  onClick={() => handleAddToCart({
+                    id: 4,
+                    name: "Organic Chia Seeds",
+                    price: 350.00
+                  })}
+                  className="mt-4 w-full bg-zinc-200 dark:bg-zinc-700 text-gray-800 dark:text-gray-200 font-medium py-2 px-4 rounded-lg hover:bg-zinc-300 dark:hover:bg-zinc-600 transition-colors"
+                >
+                  Add to Cart
+                </button>
               </div>
             </div>
             
@@ -151,9 +199,16 @@ const StockAlerts = () => {
                   <span className="material-symbols-outlined text-sm"> inventory_2 </span>
                   <span>Stock: <span className="font-bold">40 units</span> (Est. 14 days left)</span>
                 </div>
-                <Link to="#" className="mt-4 w-full bg-zinc-200 dark:bg-zinc-700 text-gray-800 dark:text-gray-200 font-medium py-2 px-4 rounded-lg hover:bg-zinc-300 dark:hover:bg-zinc-600 transition-colors text-center">
-                  View Details
-                </Link>
+                <button 
+                  onClick={() => handleAddToCart({
+                    id: 5,
+                    name: "Cold-Pressed Coconut Oil",
+                    price: 420.00
+                  })}
+                  className="mt-4 w-full bg-zinc-200 dark:bg-zinc-700 text-gray-800 dark:text-gray-200 font-medium py-2 px-4 rounded-lg hover:bg-zinc-300 dark:hover:bg-zinc-600 transition-colors"
+                >
+                  Add to Cart
+                </button>
               </div>
             </div>
           </div>

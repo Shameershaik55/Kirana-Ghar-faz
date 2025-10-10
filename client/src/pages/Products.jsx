@@ -2,12 +2,22 @@ import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useProducts } from '../hooks/useProducts'
 import { useCart } from '../contexts/CartContext'
+import { useWishlist } from '../contexts/WishlistContext'
 import { useToast } from '../contexts/ToastContext'
 import ProductModal from '../components/ProductModal'
 import sampleProduct from '../assets/images/products/sample-product.jpg'
+import productImg1 from '../assets/images/products/product-1.jpg'
+import productImg2 from '../assets/images/products/product-2.jpg'
+import productImg3 from '../assets/images/products/product-3.jpg'
+import productImg4 from '../assets/images/products/product-4.jpg'
+import productImg7 from '../assets/images/products/product-7.jpg'
+import productImg9 from '../assets/images/products/product-9.jpg'
+import productImg12 from '../assets/images/products/product-12.jpg'
+import productImg13 from '../assets/images/products/product-13.jpg'
 
 const Products = () => {
   const { addToCart } = useCart()
+  const { isInWishlist, addToWishlist, removeFromWishlist } = useWishlist()
   const { showSuccess, showError } = useToast()
   const [selectedProduct, setSelectedProduct] = useState(null)
   const [filters, setFilters] = useState({
@@ -28,7 +38,7 @@ const Products = () => {
       description: 'Premium Basmati Rice 5kg',
       price: 850,
       unit: '5kg',
-      image: sampleProduct
+      image: productImg1
     },
     {
       id: 102,
@@ -36,7 +46,7 @@ const Products = () => {
       description: 'High quality Toor Dal 2kg',
       price: 320,
       unit: '2kg',
-      image: sampleProduct
+      image: productImg2
     },
     {
       id: 103,
@@ -44,7 +54,7 @@ const Products = () => {
       description: 'Refined Sunflower Oil 5L',
       price: 750,
       unit: '5L',
-      image: sampleProduct
+      image: productImg3
     },
     {
       id: 104,
@@ -52,7 +62,7 @@ const Products = () => {
       description: 'Pure Sugar 5kg',
       price: 250,
       unit: '5kg',
-      image: sampleProduct
+      image: productImg4
     },
     {
       id: 105,
@@ -60,7 +70,7 @@ const Products = () => {
       description: 'Iodized Salt 1kg',
       price: 30,
       unit: '1kg',
-      image: sampleProduct
+      image: productImg7
     },
     {
       id: 106,
@@ -68,7 +78,7 @@ const Products = () => {
       description: 'Whole Wheat Atta 10kg',
       price: 420,
       unit: '10kg',
-      image: sampleProduct
+      image: productImg9
     },
     {
       id: 107,
@@ -76,7 +86,7 @@ const Products = () => {
       description: 'Fresh Milk 1L',
       price: 65,
       unit: '1L',
-      image: sampleProduct
+      image: productImg12
     },
     {
       id: 108,
@@ -84,7 +94,7 @@ const Products = () => {
       description: 'Farm Fresh Eggs (12 pcs)',
       price: 90,
       unit: '12 pcs',
-      image: sampleProduct
+      image: productImg13
     }
   ];
 
@@ -112,6 +122,31 @@ const Products = () => {
     }
   }
 
+  const handleToggleWishlist = async (product, e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    try {
+      if (isInWishlist(product.id)) {
+        const result = await removeFromWishlist(product.id)
+        if (result.success) {
+          showSuccess('Removed from wishlist')
+        } else {
+          showError(result.message || 'Failed to remove from wishlist')
+        }
+      } else {
+        const result = await addToWishlist(product)
+        if (result.success) {
+          showSuccess('Added to wishlist!')
+        } else {
+          showError(result.message || 'Failed to add to wishlist')
+        }
+      }
+    } catch (error) {
+      showError('An error occurred while updating wishlist')
+    }
+  }
+
   const handleFilterChange = (key, value) => {
     setFilters(prev => ({
       ...prev,
@@ -131,33 +166,56 @@ const Products = () => {
 
   // Product Card Component
   const ProductCard = ({ product }) => (
-    <Link to={`/product/${product.id}`} className="group relative bg-white dark:bg-background-dark/50 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
-      <div 
-        className="aspect-square w-full bg-center bg-no-repeat bg-cover cursor-pointer" 
-        style={{ backgroundImage: `url('${product.image || sampleProduct}')` }}
-      />
+    <div className="group relative bg-white dark:bg-background-dark/50 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+      <Link to={`/product/${product.id}`} className="block">
+        {/* Product Image with rounded corners */}
+        <div className="relative aspect-square w-full overflow-hidden rounded-t-xl">
+          <img 
+            src={product.image || sampleProduct} 
+            alt={product.name}
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+          />
+        </div>
+      </Link>
       <div className="p-4">
-        <h3 className="font-bold text-base text-gray-800 dark:text-white hover:text-primary transition-colors">{product.name}</h3>
-        <p className="text-sm text-gray-500 dark:text-gray-400 mb-3">{product.description}</p>
+        <Link to={`/product/${product.id}`}>
+          <h3 className="font-bold text-base text-gray-800 dark:text-white hover:text-primary transition-colors">{product.name}</h3>
+          <p className="text-sm text-gray-500 dark:text-gray-400 mb-3">{product.description}</p>
+        </Link>
         <div className="flex items-center justify-between">
           <span className="font-bold text-lg text-primary">₹{product.price}/{product.unit}</span>
-          <button 
-            onClick={(e) => {
-              e.preventDefault();
-              handleAddToCart(product.id);
-            }}
-            disabled={addingToCart === product.id}
-            className="bg-primary/10 dark:bg-primary/20 text-primary rounded-full p-2 hover:bg-primary hover:text-white transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {addingToCart === product.id ? (
-              <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin"></div>
-            ) : (
-              <span className="material-symbols-outlined text-base">add_shopping_cart</span>
-            )}
-          </button>
+          <div className="flex items-center gap-2">
+            <button 
+              onClick={(e) => handleToggleWishlist(product, e)}
+              className={`rounded-full p-2 transition-all duration-300 ${
+                isInWishlist(product.id)
+                  ? 'bg-red-100 dark:bg-red-900/30 text-red-500'
+                  : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-red-100 dark:hover:bg-red-900 hover:text-red-500'
+              }`}
+              aria-label={isInWishlist(product.id) ? "Remove from wishlist" : "Add to wishlist"}
+            >
+              <span className="material-symbols-outlined text-base">
+                {isInWishlist(product.id) ? 'favorite' : 'favorite_border'}
+              </span>
+            </button>
+            <button 
+              onClick={(e) => {
+                e.preventDefault();
+                handleAddToCart(product.id);
+              }}
+              disabled={addingToCart === product.id}
+              className="bg-primary/10 dark:bg-primary/20 text-primary rounded-full p-2 hover:bg-primary hover:text-white transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {addingToCart === product.id ? (
+                <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin"></div>
+              ) : (
+                <span className="material-symbols-outlined text-base">add_shopping_cart</span>
+              )}
+            </button>
+          </div>
         </div>
       </div>
-    </Link>
+    </div>
   )
 
   const handleProductClick = (product) => {

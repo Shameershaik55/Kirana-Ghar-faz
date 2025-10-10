@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useProducts } from '../hooks/useProducts'
 import { ArrowRight, TrendingUp, Box, ShoppingCart, ChevronLeft, ChevronRight } from 'lucide-react'
 import supermarketAisle from '../assets/images/supermarket-aisle.jpg'
+import sampleProduct from '../assets/images/products/sample-product.jpg'
 
 const Home = () => {
   const { products, loading, fetchProducts } = useProducts()
@@ -55,7 +56,7 @@ const Home = () => {
             name: "Premium Basmati Rice",
             description: "Long-grain aromatic rice",
             price: 850,
-            image_url: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=500&h=500&fit=crop",
+            image_url: sampleProduct,
             badge: "Best Seller"
           },
           {
@@ -63,7 +64,7 @@ const Home = () => {
             name: "Organic Turmeric Powder",
             description: "Pure & natural turmeric",
             price: 250,
-            image_url: "https://images.unsplash.com/photo-1615485500834-bc11de9ed889?w=500&h=500&fit=crop",
+            image_url: sampleProduct,
             badge: "New"
           },
           {
@@ -71,14 +72,14 @@ const Home = () => {
             name: "Cold Pressed Coconut Oil",
             description: "Virgin coconut oil 1L",
             price: 450,
-            image_url: "https://images.unsplash.com/photo-1590477329022-dae1179a86ea?w=500&h=500&fit=crop"
+            image_url: sampleProduct
           },
           {
             id: 4,
             name: "Organic Brown Sugar",
             description: "Unrefined brown sugar",
             price: 150,
-            image_url: "https://images.unsplash.com/photo-1581441363689-1f3c3c414635?w=500&h=500&fit=crop"
+            image_url: sampleProduct
           }
         ])
         // Use static fallback data if API fails (8 products for better slider experience)
@@ -88,7 +89,7 @@ const Home = () => {
             name: "Fresh Strawberries",
             description: "1kg Pack",
             price: 749,
-            image_url: "https://lh3.googleusercontent.com/aida-public/AB6AXuBBGXlUVBboyAGGGONRCJPFBrkv6NtNspsiJbn9mpScDvVy_VpElFBnZGEOHRH-5b-VPsH57cLwEdfjo5iEmI_J8yuOaL63LbCH5aUy79O6ErCh8UlagSq-wxGk_AF1oTV0D5Cmj6HSs7zt0dCNV1jBpJnBnGsYItqxr3jmjrwRRuhVq1j5AS41XsybzD0lcdv29Oio8Qe4I1WUvyCGUYNJPbtZjh-kLUM3TpLLL5-hRRBjAmQTUONfVqbZktlm1iN1bikWltfK2WA",
+            image_url: sampleProduct,
             badge: "New"
           },
           {
@@ -96,14 +97,14 @@ const Home = () => {
             name: "Hass Avocado",
             description: "Single",
             price: 125,
-            image_url: "https://lh3.googleusercontent.com/aida-public/AB6AXuBDwOzAURvwC-u2PxBJpdE3U2U3WkjI-lIkn94eUGxWudMlrMKyBfEKOGYvW77P46HLQaeExgd443EhxEeW7fU_TQq5NWiJsq6YU-vZSO4tWmdpPKz-AGi8_t416Ncdrb0MDyfjn-MNHoggVgO-dt5__cyKG83fJOiDx1iIYmmc6OhSJHRNgB7tZobKQ-9UoObCPOgt03vKVW57uVjEdnpT6O3guGOs-FZoCdX7VdD9k9wS8S3IvJ1PI5G_ApagKfoN7uOTSUhhtLk"
+            image_url: sampleProduct
           },
           {
             id: 3,
             name: "Organic Milk",
             description: "1L Carton",
             price: 265,
-            image_url: "https://lh3.googleusercontent.com/aida-public/AB6AXuBly4wahBn3jhtrqrEE4s1BIpApA8vEuoDx6A2FjzHSKxwghq5lBdgI7I6pxA5tsYKOgoLJjXMuTDjFEYmt-o-l4lD1nTMQnHaxmLLKBrGmIeNzgP0Rr20TpG9x8W0rLe8vAZJND5_DR2d7J53CKMerAZJKepJs28ktiNLe7e9ChTN0i5ZQaeDbHewI7JHQDSaO1N8lICSCwMHITj5YONK2m5lM7pQEeDYhydcnn3EtuK3KWeo0gNBDvzn8VIgSVIrpk6mXxucrRKk",
+            image_url: sampleProduct,
             badge: "Best Seller"
           },
           {
@@ -111,14 +112,14 @@ const Home = () => {
             name: "Sourdough Bread",
             description: "Loaf",
             price: 450,
-            image_url: "https://lh3.googleusercontent.com/aida-public/AB6AXuBkgFpTe8WKBVIUzSQeQxQVy55C-zDM9QW0IG3aw5mHIx8ujpzaHWbEwqa_Q5Fn4VFxDu20OZmJAcLOvs_fZJEyBynxdJDOFxr9H7uu1DanuqmKNfXjLZDOwW-bedcUdYUud83xsLvY6Ys8TBVViyFpMdGasyqnlV8w-FQFGJagOu7DnLAUvkQ01ftCCtA4r4JFzaqkJrMO6G7jRlteropI3DgkpOBWDd-64o9fJ4Vp3csrzgvQRM4npiXCQeSfaBNf5cu_izQ-ItA"
+            image_url: sampleProduct
           },
           {
             id: 5,
             name: "Premium Basmati Rice",
             description: "5kg Pack",
             price: 850,
-            image_url: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=500&h=500&fit=crop",
+            image_url: sampleProduct,
             badge: "Premium"
           },
           {
@@ -126,14 +127,14 @@ const Home = () => {
             name: "Fresh Bananas",
             description: "1 Dozen",
             price: 60,
-            image_url: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=500&h=500&fit=crop"
+            image_url: sampleProduct
           },
           {
             id: 7,
             name: "Olive Oil",
             description: "500ml Bottle",
             price: 320,
-            image_url: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=500&h=500&fit=crop",
+            image_url: sampleProduct,
             badge: "Organic"
           },
           {
@@ -141,7 +142,7 @@ const Home = () => {
             name: "Dark Chocolate",
             description: "100g Bar",
             price: 180,
-            image_url: "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=500&h=500&fit=crop"
+            image_url: sampleProduct
           },
           // Added grocery products
           {
@@ -149,49 +150,49 @@ const Home = () => {
             name: "Toor Dal",
             description: "High quality Toor Dal 2kg",
             price: 320,
-            image_url: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&h=500&fit=crop"
+            image_url: sampleProduct
           },
           {
             id: 10,
             name: "Sunflower Oil",
             description: "Refined Sunflower Oil 5L",
             price: 750,
-            image_url: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=500&h=500&fit=crop"
+            image_url: sampleProduct
           },
           {
             id: 11,
             name: "Sugar",
             description: "Pure Sugar 5kg",
             price: 250,
-            image_url: "https://images.unsplash.com/photo-1519864600265-abb23847ef2c?w=500&h=500&fit=crop"
+            image_url: sampleProduct
           },
           {
             id: 12,
             name: "Salt",
             description: "Iodized Salt 1kg",
             price: 30,
-            image_url: "https://images.unsplash.com/photo-1502741338009-cac2772e18bc?w=500&h=500&fit=crop"
+            image_url: sampleProduct
           },
           {
             id: 13,
             name: "Wheat Flour",
             description: "Whole Wheat Atta 10kg",
             price: 420,
-            image_url: "https://images.unsplash.com/photo-1464983953574-0892a716854b?w=500&h=500&fit=crop"
+            image_url: sampleProduct
           },
           {
             id: 14,
             name: "Milk",
             description: "Fresh Milk 1L",
             price: 65,
-            image_url: "https://images.unsplash.com/photo-1519864600265-abb23847ef2c?w=500&h=500&fit=crop"
+            image_url: sampleProduct
           },
           {
             id: 15,
             name: "Eggs",
             description: "Farm Fresh Eggs (12 pcs)",
             price: 90,
-            image_url: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&h=500&fit=crop"
+            image_url: sampleProduct
           }
         ])
       }
@@ -229,15 +230,15 @@ const Home = () => {
 
   const NewProductCard = ({ product }) => (
     <Link to={`/product/${product.id}`} className="group relative flex flex-col bg-white dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden hover:shadow-2xl hover:shadow-orange-500/10 transition-all duration-500 hover:-translate-y-2 backdrop-blur-sm">
-      <div className="relative h-48 bg-gradient-to-br from-zinc-50 to-zinc-100 dark:from-zinc-800 dark:to-zinc-700 overflow-hidden">
+      {/* Product Image with rounded corners */}
+      <div className="relative aspect-square w-full overflow-hidden rounded-t-xl">
         <img 
           alt={product.name} 
           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out" 
-          src={product.image_url || product.image}
+          src={product.image_url || product.image || sampleProduct}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
         {product.badge && (
-          <div className={`absolute top-3 right-3 px-3 py-1.5 rounded-full text-xs font-bold backdrop-blur-sm border shadow-lg animate-bounce ${
+          <div className={`absolute top-3 right-3 px-3 py-1.5 rounded-full text-xs font-bold backdrop-blur-sm border shadow-lg ${
             product.badge === 'New' ? 'bg-orange-500/90 text-white border-orange-400 shadow-orange-500/25' : 
             product.badge === 'Best Seller' ? 'bg-emerald-500/90 text-white border-emerald-400 shadow-emerald-500/25' :
             product.badge === 'Premium' ? 'bg-purple-500/90 text-white border-purple-400 shadow-purple-500/25' :
@@ -364,7 +365,13 @@ const Home = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 px-2 md:px-0">
             {displayProducts.slice(0, 4).map((product, index) => (
               <Link key={product.id} to={`/product/${product.id}`} className="bg-white dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300">
-                <div className="h-32 sm:h-40 w-full bg-center bg-no-repeat bg-cover" style={{ backgroundImage: `url('${product.image_url || product.image}')` }}>
+                {/* Product Image with rounded corners */}
+                <div className="relative aspect-square w-full overflow-hidden rounded-t-xl">
+                  <img 
+                    src={product.image_url || product.image || sampleProduct} 
+                    alt={product.name}
+                    className="w-full h-full object-cover"
+                  />
                   {product.badge && (
                     <span className={`absolute top-2 right-2 px-2 py-1 rounded text-xs font-bold ${product.badge === 'New' ? 'bg-orange-500 text-white' : product.badge === 'Best Seller' ? 'bg-emerald-500 text-white' : 'bg-yellow-500 text-white'}`}>{product.badge}</span>
                   )}
@@ -378,6 +385,7 @@ const Home = () => {
             ))}
           </div>
         )}
+
       </div>
 
       {/* Personalized Feed */}
@@ -395,7 +403,7 @@ const Home = () => {
                 <p className="text-lg font-bold text-zinc-900 dark:text-white">Top Picks for Your Store</p>
                 <p className="text-sm text-zinc-600 dark:text-zinc-300">Based on your past orders and local trends, these products are likely to be a hit with your customers.</p>
               </div>
-              <div className="w-32 h-32 lg:w-40 lg:h-40 rounded-lg bg-cover bg-center flex-shrink-0" style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuCTbAgIqqYGH6cwHEQ-f_7qckXz3HozKvgdu5mptmDN1j9Ls9v2fnDHcVehGTtCrUttYxx_N7utdmbvBGPTmNxsofl7i3IZPaP_iq5GCAyEs5GcNOvDjP-LKD5jBwvT6-S1OJr28w2phCVLH-1jTwJ4NXlFoMHxWg1l0m4Rx-ZaJ7hZniO54pIvpEBNOrEkfQLEn3rrhucuGWWixZ_oiWUzVKBV6YczP26PZQ-jpiwBEzlFdU9fjwACFsA_9BPH7nCa5kHJduTHklw")'}}></div>
+              <div className="w-32 h-32 lg:w-40 lg:h-40 rounded-lg bg-cover bg-center flex-shrink-0" style={{backgroundImage: `url(${sampleProduct})`}}></div>
             </div>
             <button className="bg-orange-500/10 dark:bg-orange-500/20 text-orange-500 text-sm font-bold h-10 px-5 rounded-lg w-fit hover:bg-orange-500/20 dark:hover:bg-orange-500/30 transition-all duration-300 hover:scale-105">Shop Now</button>
           </Link>
@@ -411,7 +419,7 @@ const Home = () => {
                 <p className="text-lg font-bold text-zinc-900 dark:text-white">Trending in Your Area</p>
                 <p className="text-sm text-zinc-600 dark:text-zinc-300">Discover the most popular products in your region, helping you stay ahead of the competition.</p>
               </div>
-              <div className="w-32 h-32 lg:w-40 lg:h-40 rounded-lg bg-cover bg-center flex-shrink-0" style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuA1m_IXrYC2yphNXt4iVS1NX7g3HrEx8EJzv_LoU70q6hISMbC9xKYem1lnQcUzmK0LQMD2E7gHDA0DIS0dqfOXKjmJWnc0aQGZPO4U5gq_WGzWnTR0InnmywfDQuAn41IN4yB3bdV3-tZPYtRpcvpsDaUYST0TSy9TgNhoXVedGANPg8lw1HXaOdqHHF2R5dEVNOR10aMwFlwG4rC8vSP4t-AAeedYCTnvum342TqbIwkpejc44bXTCrgryNb7I976ToNPMfXo9q8")'}}></div>
+              <div className="w-32 h-32 lg:w-40 lg:h-40 rounded-lg bg-cover bg-center flex-shrink-0" style={{backgroundImage: `url(${sampleProduct})`}}></div>
             </div>
             <button className="bg-orange-500/10 dark:bg-orange-500/20 text-orange-500 text-sm font-bold h-10 px-5 rounded-lg w-fit hover:bg-orange-500/20 dark:hover:bg-orange-500/30 transition-all duration-300 hover:scale-105">View Trends</button>
           </Link>
@@ -426,7 +434,7 @@ const Home = () => {
                 <p className="text-lg font-bold text-zinc-900 dark:text-white">Summer Savings</p>
                 <p className="text-sm text-zinc-600 dark:text-zinc-300">Get ready for the summer season with our curated selection of seasonal products and special offers.</p>
               </div>
-              <div className="w-32 h-32 lg:w-40 lg:h-40 rounded-lg bg-cover bg-center flex-shrink-0" style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuA1m_IXrYC2yphNXt4iVS1NX7g3HrEx8EJzv_LoU70q6hISMbC9xKYem1lnQcUzmK0LQMD2E7gHDA0DIS0dqfOXKjmJWnc0aQGZPO4U5gq_WGzWnTR0InnmywfDQuAn41IN4yB3bdV3-tZPYtRpcvpsDaUYST0TSy9TgNhoXVedGANPg8lw1HXaOdqHHF2R5dEVNOR10aMwFlwG4rC8vSP4t-AAeedYCTnvum342TqbIwkpejc44bXTCrgryNb7I976ToNPMfXo9q8")'}}></div>
+              <div className="w-32 h-32 lg:w-40 lg:h-40 rounded-lg bg-cover bg-center flex-shrink-0" style={{backgroundImage: `url(${sampleProduct})`}}></div>
             </div>
             <button className="bg-orange-500/10 dark:bg-orange-500/20 text-orange-500 text-sm font-bold h-10 px-5 rounded-lg w-fit hover:bg-orange-500/20 dark:hover:bg-orange-500/30 transition-all duration-300 hover:scale-105">View Deals</button>
           </Link>

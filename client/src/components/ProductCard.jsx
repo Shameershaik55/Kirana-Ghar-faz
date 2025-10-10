@@ -1,10 +1,14 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { useCart } from '../contexts/CartContext'
+import { useWishlist } from '../contexts/WishlistContext'
+import { useToast } from '../contexts/ToastContext'
 import { Heart, ShoppingCart, Star } from 'lucide-react'
 
 const ProductCard = ({ product, onProductClick }) => {
   const { addToCart } = useCart()
+  const { isInWishlist, addToWishlist, removeFromWishlist } = useWishlist()
+  const { showSuccess, showError } = useToast()
   const [isAdding, setIsAdding] = React.useState(false)
 
   const handleAddToCart = async (e) => {
@@ -12,20 +16,48 @@ const ProductCard = ({ product, onProductClick }) => {
     setIsAdding(true)
     const result = await addToCart(product.id, 1)
     if (result.success) {
-      // You could show a toast notification here
-      console.log('Added to cart:', product.name)
+      showSuccess('Product added to cart successfully! 🛍️')
+    } else {
+      showError(result.message || 'Failed to add product to cart')
     }
     setIsAdding(false)
+  }
+
+  const handleToggleWishlist = async (e) => {
+    e.stopPropagation()
+    e.preventDefault()
+    
+    try {
+      if (isInWishlist(product.id)) {
+        const result = await removeFromWishlist(product.id)
+        if (result.success) {
+          showSuccess('Removed from wishlist')
+        } else {
+          showError(result.message || 'Failed to remove from wishlist')
+        }
+      } else {
+        const result = await addToWishlist(product)
+        if (result.success) {
+          showSuccess('Added to wishlist!')
+        } else {
+          showError(result.message || 'Failed to add to wishlist')
+        }
+      }
+    } catch (error) {
+      showError('An error occurred while updating wishlist')
+    }
   }
 
   return (
     <div className="group relative bg-white dark:bg-zinc-900 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
       <Link to={`/product/${product.id}`}>
-        <div 
-          className="cursor-pointer aspect-square w-full bg-center bg-no-repeat bg-cover" 
-          style={{ backgroundImage: `url(${product.image_url})` }}>
-          {/* Hover overlay */}
-          <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-all duration-300"></div>
+        {/* Product Image with rounded corners */}
+        <div className="relative aspect-square w-full overflow-hidden rounded-t-xl">
+          <img 
+            src={product.image_url || product.image || 'https://images.unsplash.com/photo-1503249023995-51b0f3778ccf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80'} 
+            alt={product.name}
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+          />
         </div>
       </Link>
       
@@ -70,11 +102,15 @@ const ProductCard = ({ product, onProductClick }) => {
           <div className="flex items-center gap-2">
             {/* Wishlist Button */}
             <button 
-              className="bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 
-                rounded-full p-2 hover:bg-red-100 dark:hover:bg-red-900 hover:text-red-500 
-                transition-all duration-300 transform hover:scale-105"
+              onClick={handleToggleWishlist}
+              className={`rounded-full p-2 transition-all duration-300 transform hover:scale-105 ${
+                isInWishlist(product.id)
+                  ? 'bg-red-100 dark:bg-red-900/30 text-red-500'
+                  : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-red-100 dark:hover:bg-red-900 hover:text-red-500'
+              }`}
+              aria-label={isInWishlist(product.id) ? "Remove from wishlist" : "Add to wishlist"}
             >
-              <Heart className="h-4 w-4" />
+              <Heart className={`h-4 w-4 ${isInWishlist(product.id) ? 'fill-current' : ''}`} />
             </button>
             
             {/* Cart Button */}
@@ -87,9 +123,6 @@ const ProductCard = ({ product, onProductClick }) => {
                 relative overflow-hidden group disabled:opacity-50"
             >
               <ShoppingCart className="h-4 w-4 relative z-10" />
-              <span className="absolute inset-0 bg-gradient-to-r from-orange-500 to-orange-600 
-                opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              </span>
               {isAdding && (
                 <span className="absolute inset-0 flex items-center justify-center bg-orange-500 text-white">
                   ✓

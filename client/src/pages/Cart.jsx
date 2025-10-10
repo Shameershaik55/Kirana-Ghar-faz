@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 import { useCart } from '../contexts/CartContext'
 import { Minus, Plus, Trash2, ShoppingBag } from 'lucide-react'
 
@@ -27,12 +28,12 @@ const Cart = () => {
         <ShoppingBag className="h-24 w-24 text-zinc-400 dark:text-zinc-600 mx-auto mb-4" />
         <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-2">Your cart is empty</h2>
         <p className="text-zinc-600 dark:text-zinc-400 mb-6">Add some products to get started!</p>
-        <a 
-          href="/products" 
+        <Link 
+          to="/products" 
           className="bg-primary text-white font-bold py-3 px-8 rounded-lg hover:bg-primary/90 transition-colors"
         >
           Shop Now
-        </a>
+        </Link>
       </div>
     )
   }
@@ -131,9 +132,12 @@ const Cart = () => {
               Proceed to Checkout
             </button>
             
-            <button className="w-full bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-white font-bold py-3 px-6 rounded-lg hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors">
+            <Link 
+              to="/products" 
+              className="w-full bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-white font-bold py-3 px-6 rounded-lg hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors text-center block"
+            >
               Continue Shopping
-            </button>
+            </Link>
           </div>
         </div>
       </div>

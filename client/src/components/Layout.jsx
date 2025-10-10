@@ -2,13 +2,15 @@ import React, { useState, useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useCart } from '../contexts/CartContext'
 import { useUser } from '../contexts/UserContext'
+import { useWishlist } from '../contexts/WishlistContext'
 import { Search, Heart, ShoppingCart, User, Mic, Camera, Menu, X } from 'lucide-react'
 import Footer from './Footer'
 
 const Layout = ({ children }) => {
   const location = useLocation()
-  const { getCartCount } = useCart()
+  const { cart, getCartCount } = useCart()
   const { user, logout } = useUser()
+  const { getWishlistCount } = useWishlist()
   const [searchQuery, setSearchQuery] = useState('')
   const [searchResults, setSearchResults] = useState([])
   const [showSearchResults, setShowSearchResults] = useState(false)
@@ -29,7 +31,9 @@ const Layout = ({ children }) => {
     }
   }, [])
 
+  // Get cart count - this will now update when cart changes
   const cartCount = getCartCount()
+  const wishlistCount = getWishlistCount()
 
   const handleSearch = async (query) => {
     setSearchQuery(query)
@@ -329,12 +333,17 @@ const Layout = ({ children }) => {
           </button>
           
           {/* Wishlist Button */}
-          <button className="flex h-12 w-12 items-center justify-center rounded-xl bg-zinc-100 dark:bg-zinc-800/50 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors relative group">
+          <Link 
+            to="/wishlist" 
+            className="flex h-12 w-12 items-center justify-center rounded-xl bg-zinc-100 dark:bg-zinc-800/50 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors relative group"
+          >
             <Heart className="h-6 w-6 group-hover:text-red-500 transition-colors" />
-            <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center hidden">
-              0
-            </span>
-          </button>
+            {wishlistCount > 0 && (
+              <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
+                {wishlistCount}
+              </span>
+            )}
+          </Link>
           
           {/* Cart Button */}
           <Link 

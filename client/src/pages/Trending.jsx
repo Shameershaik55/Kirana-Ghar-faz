@@ -45,13 +45,7 @@ const Trending = () => {
   ]
 
   const handleAddToCart = (product) => {
-    addToCart({
-      id: product.id,
-      name: product.name,
-      price: product.price,
-      image: product.image,
-      quantity: 1
-    })
+    addToCart(product.id, 1)
   }
 
   return (
@@ -75,11 +69,12 @@ const Trending = () => {
               to={`/product/${product.id}`}
               className="group relative flex flex-col overflow-hidden rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:shadow-lg transition-all duration-300"
             >
-              {/* Product Image */}
-              <div className="aspect-square w-full overflow-hidden">
-                <div 
-                  className="w-full h-full bg-center bg-no-repeat bg-cover transition-transform duration-300 group-hover:scale-105"
-                  style={{ backgroundImage: `url("${product.image}")` }}
+              {/* Product Image with rounded corners */}
+              <div className="relative aspect-square w-full overflow-hidden rounded-t-xl">
+                <img 
+                  src={product.image} 
+                  alt={product.name}
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
 

@@ -97,18 +97,13 @@ const TopPicks = () => {
   ]
 
   const handleAddToCart = (product) => {
-    addToCart({
-      id: product.id,
-      name: product.name,
-      price: product.price,
-      image: product.image,
-      quantity: 1
-    })
+    addToCart(product.id, 1)
   }
 
   const ProductCard = ({ product }) => (
-    <Link to={`/product/${product.id}`} className="group relative flex flex-col rounded-lg overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 bg-white dark:bg-zinc-900">
-      <div className="aspect-w-1 aspect-h-1 w-full overflow-hidden h-48">
+    <Link to={`/product/${product.id}`} className="group relative flex flex-col rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 bg-white dark:bg-zinc-900">
+      {/* Product Image with rounded corners */}
+      <div className="relative aspect-square w-full overflow-hidden rounded-t-xl">
         <img 
           alt={product.name} 
           className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" 

@@ -1,14 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, useLocation } from 'react-router-dom';
 import { useCart } from '../contexts/CartContext';
+import { useWishlist } from '../contexts/WishlistContext';
 import { useToast } from '../contexts/ToastContext';
 import { Star, Truck, ShieldCheck, Package, Share2, Heart, ShoppingCart, Sparkles } from 'lucide-react';
 import { productsAPI } from '../services/api';
+import sampleProduct from '../assets/images/products/sample-product.jpg';
 
 const ProductDetails = () => {
   const { id } = useParams();
   const location = useLocation();
   const { addToCart } = useCart();
+  const { isInWishlist, addToWishlist, removeFromWishlist } = useWishlist();
   const { showSuccess, showError } = useToast();
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -29,10 +32,10 @@ const ProductDetails = () => {
         setProduct({
           ...data,
           images: [
-            data.image_url || data.image,
-            'https://images.unsplash.com/photo-1615485500834-bc11de9ed889?w=500',
-            'https://images.unsplash.com/photo-1622542086073-10b687028518?w=500',
-            'https://images.unsplash.com/photo-1615484477201-9f4953447953?w=500'
+            data.image_url || data.image || sampleProduct,
+            sampleProduct,
+            sampleProduct,
+            sampleProduct
           ],
           specifications: [
             { name: 'Weight', value: '500g' },
@@ -77,8 +80,8 @@ const ProductDetails = () => {
             description: 'Rice (5kg) + Toor Dal (2kg)',
             price: 850,
             originalPrice: 900,
-            image1: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCdD65LJzchr_W-A0RNJ_SccB1x3gBJLHhzQeeYD3orCfZjAwVZcEN_hoeTegJu0zunqNiDe4LgUOKChUYXrSb4nbBejk5f-X1ghKS59iK0qb32zdOsZ5PWr0ASFZbPSOBxCco3SOxfB8UyX3361qklU0aJNvDYRHkEQZD-9ByspunjDxAnn3O8y2L0ANso1U9ub3wI91tanQP4AXFrEEj4pU4zbstmWXvmLEbXJ3t5gstFnOUIHKMnJWu0IP0mT24VjyhvzVDbQlQ',
-            image2: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCzPHDsks9fGCJjgF24st9iU7tLioX462pW6aV8ESx0J9_5HJL5sgoBjl-Zvv5itHNlU9NAh4rJV6_uVX2qR7gMCm_Gk4f_BRghaJt7ra63X1KDlZ9t6P_NB_EqMI6M2bxB38ZBTIOPerMw-HlL2uglvYJTDiH3RNabUjsOeG_vViA9Ljsf1egQn_XxtOeE_yjnDLYaXhglG1k3DdoW24FuOAE9gig7TMrx2bHojHzWN13js-xNrnENySEb4LO8Opq5vjT1ogLASyc'
+            image1: sampleProduct,
+            image2: sampleProduct
           },
           {
             id: 1002,
@@ -86,8 +89,8 @@ const ProductDetails = () => {
             description: 'Sunflower Oil (5L) + Sugar (5kg)',
             price: 750,
             originalPrice: 775,
-            image1: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB74ZTUs4xZinGk9WqBuBGo7Av3pKg0TGKmcGaG_ec5y-jodALTU_LwHT1d2qoAFV2ISFK0Jrw3cT1avSqNe4O2Bii70jIaN9Rt1vvPNqkAXicsR-yaITytUlLAUymH9c--IO4g3KQOwjIOrbokMaVVl_seOzLqq2ZPiZCKE-0chAQTu0Ww11gChYEWpMpBX5Aik4LFPh-eVhVIEVi7rQGs3szzynErZNsvie23hANQ6dBnTZcGtcU7Xd5UAJuWBEf3h8zCWX3Lbfo',
-            image2: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAe1s9SkGNGfSUIuZHmQzPygh0vnel8XNmTPvUoP7PRlJkon6RlCo0myGWJHaGjKGzZNs71UJeSOg2vpCWSoa84kmx_lsJw5J4mDqrZSnuhrRU7x7WvsGt5vUfJ_waXaPw4IKlTU42x99t7q97AUXJXaoTKIXdTrOrJQz7Rgu03tiVCWNLs1lSj7Gi5rbJtI7kkl41_mPMshLXuGlFaMs-RGDbKwLkBJdIzKjIZUtoqTitoBoxGZr1oHSFwwnmatc07jjf-wBrA1Uw'
+            image1: sampleProduct,
+            image2: sampleProduct
           }
         ];
         setComboOffers(offers);
@@ -112,10 +115,7 @@ const ProductDetails = () => {
   const handleAddToCart = async () => {
     setIsAddingToCart(true);
     try {
-      const result = await addToCart({
-        id: product.id,
-        quantity: quantity
-      });
+      const result = await addToCart(product.id, quantity);
       
       if (result.success) {
         showSuccess('Product added to cart successfully! 🛍️');
@@ -126,6 +126,30 @@ const ProductDetails = () => {
       showError('An error occurred while adding to cart');
     } finally {
       setIsAddingToCart(false);
+    }
+  };
+
+  const handleToggleWishlist = async () => {
+    if (!product) return;
+    
+    try {
+      if (isInWishlist(product.id)) {
+        const result = await removeFromWishlist(product.id);
+        if (result.success) {
+          showSuccess('Removed from wishlist');
+        } else {
+          showError(result.message || 'Failed to remove from wishlist');
+        }
+      } else {
+        const result = await addToWishlist(product);
+        if (result.success) {
+          showSuccess('Added to wishlist!');
+        } else {
+          showError(result.message || 'Failed to add to wishlist');
+        }
+      }
+    } catch (error) {
+      showError('An error occurred while updating wishlist');
     }
   };
 
@@ -184,7 +208,7 @@ const ProductDetails = () => {
       <Link to={`/product/${product.id}`}>
         <div className="aspect-square w-full overflow-hidden rounded-lg bg-gray-200 dark:bg-gray-800">
           <img
-            src={product.image_url || product.image}
+            src={product.image_url || product.image || sampleProduct}
             alt={product.name}
             className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
           />
@@ -370,8 +394,16 @@ const ProductDetails = () => {
                   </>
                 )}
               </button>
-              <button className="p-3 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700">
-                <Heart className="h-5 w-5" />
+              <button 
+                onClick={handleToggleWishlist}
+                className={`p-3 rounded-lg ${
+                  isInWishlist(product.id) 
+                    ? 'bg-red-100 dark:bg-red-900/30 text-red-500' 
+                    : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
+                }`}
+                aria-label={isInWishlist(product.id) ? "Remove from wishlist" : "Add to wishlist"}
+              >
+                <Heart className={`h-5 w-5 ${isInWishlist(product.id) ? 'fill-current' : ''}`} />
               </button>
               <button className="p-3 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700">
                 <Share2 className="h-5 w-5" />
